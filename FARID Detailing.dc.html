@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:#08080A;color:#F2F2F4;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+input,button,textarea,select{font-family:inherit;}
+a{-webkit-tap-highlight-color:transparent;}
+::selection{background:#E11020;color:#fff;}
+@keyframes fdGlow{0%,100%{opacity:.6;transform:scale(1) translateZ(0);}50%{opacity:1;transform:scale(1.07);}}
+@keyframes fdGlowSlow{0%,100%{opacity:.4;transform:translate(-50%,0) scale(1);}50%{opacity:.75;transform:translate(-50%,0) scale(1.1);}}
+@keyframes fdFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+@keyframes fdMarquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes fdUp{from{opacity:0;transform:translateY(42px);}to{opacity:1;transform:none;}}
+@keyframes fdFade{from{opacity:0;}to{opacity:1;}}
+@keyframes fdSweep{0%{transform:translateX(-120%) skewX(-18deg);}60%,100%{transform:translateX(220%) skewX(-18deg);}}
+</style>
+</helmet>
+<x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%"></x-import>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="tg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#FF2A3A"/><stop offset="60%" stop-color="#C20E1B"/><stop offset="100%" stop-color="#08080A"/></radialGradient></defs>
+    <rect width="100" height="100" fill="#08080A"/>
+    <rect x="30" y="30" width="40" height="40" rx="11" fill="url(#tg)"/>
+    <text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-weight="800" font-size="22" fill="#fff">F</text>
+  </svg>
+</template>
+<div id="fd-site" style="position:relative;width:100%;background:#08080A;">
+
+  <a id="top"></a>
+
+  <!-- ============ HEADER ============ -->
+  <header style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,5vw,72px);background:rgba(8,8,10,.55);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.06);">
+    <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F2F4;">
+      <span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#FF2A3A,#9E0B16);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;box-shadow:0 6px 20px rgba(225,16,32,.45);">F</span>
+      <span style="font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:.5px;font-size:clamp(14px,2.4vw,17px);">FARID<span style="color:#E11020;">.</span>DETAILING</span>
+    </a>
+
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:clamp(18px,2.6vw,34px);">
+        <a href="#services" style="text-decoration:none;color:#C9C9CF;font-size:15px;font-weight:500;letter-spacing:.2px;">Услуги</a>
+        <a href="#process" style="text-decoration:none;color:#C9C9CF;font-size:15px;font-weight:500;letter-spacing:.2px;">Этапы</a>
+        <a href="#works" style="text-decoration:none;color:#C9C9CF;font-size:15px;font-weight:500;letter-spacing:.2px;">Работы</a>
+        <a href="#why" style="text-decoration:none;color:#C9C9CF;font-size:15px;font-weight:500;letter-spacing:.2px;">Почему мы</a>
+        <a href="#contact" style="text-decoration:none;color:#fff;font-size:15px;font-weight:600;padding:11px 22px;border-radius:100px;background:linear-gradient(135deg,#FF2A3A,#C20E1B);box-shadow:0 8px 24px rgba(225,16,32,.4);" style-hover="text-decoration:none;color:#fff;font-size:15px;font-weight:600;padding:11px 22px;border-radius:100px;background:linear-gradient(135deg,#FF3B4A,#E11020);box-shadow:0 10px 30px rgba(225,16,32,.6);transform:translateY(-1px);">Записаться</a>
+      </nav>
+    </sc-if>
+
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Меню" style="display:flex;flex-direction:column;gap:5px;width:46px;height:46px;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;cursor:pointer;">
+        <span style="width:20px;height:2px;background:#F2F2F4;border-radius:2px;"></span>
+        <span style="width:20px;height:2px;background:#F2F2F4;border-radius:2px;"></span>
+        <span style="width:20px;height:2px;background:#F2F2F4;border-radius:2px;"></span>
+      </button>
+    </sc-if>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:99;background:rgba(8,8,10,.98);backdrop-filter:blur(8px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:32px;animation:fdFade .25s ease;">
+      <div style="position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:120%;height:60%;background:radial-gradient(ellipse at center,rgba(225,16,32,.35),transparent 65%);filter:blur(40px);pointer-events:none;"></div>
+      <a href="#services" onClick="{{ closeMenu }}" style="text-decoration:none;color:#F2F2F4;font-family:'Unbounded',sans-serif;font-weight:600;font-size:32px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">Услуги</a>
+      <a href="#process" onClick="{{ closeMenu }}" style="text-decoration:none;color:#F2F2F4;font-family:'Unbounded',sans-serif;font-weight:600;font-size:32px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">Этапы</a>
+      <a href="#works" onClick="{{ closeMenu }}" style="text-decoration:none;color:#F2F2F4;font-family:'Unbounded',sans-serif;font-weight:600;font-size:32px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">Работы</a>
+      <a href="#why" onClick="{{ closeMenu }}" style="text-decoration:none;color:#F2F2F4;font-family:'Unbounded',sans-serif;font-weight:600;font-size:32px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">Почему мы</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="margin-top:24px;text-align:center;text-decoration:none;color:#fff;font-weight:600;font-size:19px;padding:18px;border-radius:100px;background:linear-gradient(135deg,#FF2A3A,#C20E1B);">Записаться на детейлинг</a>
+      <button onClick="{{ closeMenu }}" style="position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer;">✕</button>
+    </div>
+  </sc-if>
+
+  <!-- ============ HERO ============ -->
+  <section style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(120px,16vh,180px) clamp(18px,5vw,72px) clamp(40px,6vh,70px);overflow:hidden;">
+    <div style="position:absolute;top:-10%;left:50%;width:140%;max-width:1600px;height:80%;transform:translateX(-50%);background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(255,42,58,.55),rgba(155,8,22,.18) 45%,transparent 70%);filter:blur(30px);animation:fdGlowSlow 9s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(0,0,0,0),#08080A 55%);pointer-events:none;"></div>
+
+    <div style="position:relative;max-width:1280px;width:100%;margin:0 auto;">
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(255,255,255,.14);border-radius:100px;background:rgba(255,255,255,.04);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#D9D9DE;animation:fdUp .8s cubic-bezier(.16,1,.3,1) both;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#FF2A3A;box-shadow:0 0 12px #FF2A3A;"></span>
+        Детейлинг-студия · Фарид Джураев
+      </div>
+
+      <h1 style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(38px,7.5vw,92px);line-height:1.02;letter-spacing:-1px;margin:26px 0 0;max-width:16ch;animation:fdUp .9s cubic-bezier(.16,1,.3,1) .08s both;">Премиальный уход за вашим автомобилем</h1>
+
+      <p style="margin:26px 0 0;max-width:54ch;font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:#A7A7AE;animation:fdUp .9s cubic-bezier(.16,1,.3,1) .16s both;">Керамика, полировка, детейлинг салона и защита кузова. Более 5 лет работаем с авто бизнес- и люкс-класса — аккуратно, по технологии и с полным отчётом.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;animation:fdUp .9s cubic-bezier(.16,1,.3,1) .24s both;">
+        <a href="#contact" style="position:relative;overflow:hidden;text-decoration:none;color:#fff;font-size:16px;font-weight:600;padding:17px 34px;border-radius:100px;background:linear-gradient(135deg,#FF2A3A,#C20E1B);box-shadow:0 14px 36px rgba(225,16,32,.42);" style-hover="position:relative;overflow:hidden;text-decoration:none;color:#fff;font-size:16px;font-weight:600;padding:17px 34px;border-radius:100px;background:linear-gradient(135deg,#FF3B4A,#E11020);box-shadow:0 18px 44px rgba(225,16,32,.6);transform:translateY(-2px);">Записаться на детейлинг</a>
+        <a href="#services" style="text-decoration:none;color:#F2F2F4;font-size:16px;font-weight:600;padding:17px 34px;border-radius:100px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);" style-hover="text-decoration:none;color:#fff;font-size:16px;font-weight:600;padding:17px 34px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);transform:translateY(-2px);">Смотреть услуги</a>
+      </div>
+    </div>
+
+    <div style="position:relative;max-width:1280px;width:100%;margin:clamp(40px,6vh,64px) auto 0;animation:fdUp 1s cubic-bezier(.16,1,.3,1) .32s both;">
+      <div style="position:absolute;top:30%;left:50%;transform:translateX(-50%);width:90%;height:70%;background:radial-gradient(ellipse at center,rgba(255,42,58,.5),transparent 65%);filter:blur(50px);animation:fdGlow 6s ease-in-out infinite;pointer-events:none;"></div>
+      <image-slot id="hero-car" style="position:relative;display:block;width:100%;aspect-ratio:16/8.5;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 120px rgba(0,0,0,.6);" shape="rounded" radius="24" placeholder="Перетащите фото вашего авто в красном свете"></image-slot>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section style="position:relative;padding:clamp(40px,6vh,72px) clamp(18px,5vw,72px);">
+    <div data-reveal style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(20px,3vw,48px);padding:clamp(32px,4vw,52px);border:1px solid rgba(255,255,255,.08);border-radius:24px;background:linear-gradient(180deg,rgba(20,20,24,.7),rgba(12,12,15,.7));">
+      <div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1;"><span data-count="5">0</span><span style="color:#E11020;">+</span></div>
+        <div style="margin-top:12px;color:#9A9AA0;font-size:15px;line-height:1.5;">лет на рынке<br>в премиум-сегменте</div>
+      </div>
+      <div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1;"><span data-count="1200">0</span><span style="color:#E11020;">+</span></div>
+        <div style="margin-top:12px;color:#9A9AA0;font-size:15px;line-height:1.5;">авто обслужено<br>без единой претензии</div>
+      </div>
+      <div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1;"><span data-count="98">0</span><span style="color:#E11020;">%</span></div>
+        <div style="margin-top:12px;color:#9A9AA0;font-size:15px;line-height:1.5;">клиентов<br>возвращаются снова</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" style="position:relative;padding:clamp(70px,12vh,140px) clamp(18px,5vw,72px);scroll-margin-top:90px;">
+    <div data-reveal style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;color:#E11020;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">01 / Услуги</div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:-.5px;margin:16px 0 0;">Полный детейлинг<br>под ключ</h2>
+      </div>
+      <p style="max-width:36ch;color:#9A9AA0;font-size:16px;line-height:1.6;margin:0;">Каждая услуга — это технология, проверенные материалы и контроль на каждом этапе.</p>
+    </div>
+
+    <div style="max-width:1280px;margin:clamp(36px,5vw,60px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;">
+      <div data-reveal style="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(22,22,26,.6),rgba(12,12,15,.6));transition:transform .4s,border-color .4s;" style-hover="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(225,16,32,.45);border-radius:20px;background:linear-gradient(180deg,rgba(30,18,20,.8),rgba(14,12,13,.8));transform:translateY(-6px);transition:transform .4s,border-color .4s;">
+        <div style="font-family:'Unbounded',sans-serif;color:#E11020;font-size:14px;font-weight:600;">01</div>
+        <h3 style="font-size:22px;font-weight:600;margin:18px 0 10px;">Керамическое покрытие</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Стойкая защита ЛКП до 3 лет, глубокий блеск и гидрофобный эффект.</p>
+      </div>
+      <div data-reveal data-delay="60" style="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(22,22,26,.6),rgba(12,12,15,.6));transition:transform .4s,border-color .4s;" style-hover="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(225,16,32,.45);border-radius:20px;background:linear-gradient(180deg,rgba(30,18,20,.8),rgba(14,12,13,.8));transform:translateY(-6px);transition:transform .4s,border-color .4s;">
+        <div style="font-family:'Unbounded',sans-serif;color:#E11020;font-size:14px;font-weight:600;">02</div>
+        <h3 style="font-size:22px;font-weight:600;margin:18px 0 10px;">Полировка кузова</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Удаление царапин и голограмм, восстановление заводского блеска.</p>
+      </div>
+      <div data-reveal data-delay="120" style="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(22,22,26,.6),rgba(12,12,15,.6));transition:transform .4s,border-color .4s;" style-hover="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(225,16,32,.45);border-radius:20px;background:linear-gradient(180deg,rgba(30,18,20,.8),rgba(14,12,13,.8));transform:translateY(-6px);transition:transform .4s,border-color .4s;">
+        <div style="font-family:'Unbounded',sans-serif;color:#E11020;font-size:14px;font-weight:600;">03</div>
+        <h3 style="font-size:22px;font-weight:600;margin:18px 0 10px;">Химчистка салона</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Глубокая чистка кожи, ткани и пластика с антибактериальной обработкой.</p>
+      </div>
+      <div data-reveal style="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(22,22,26,.6),rgba(12,12,15,.6));transition:transform .4s,border-color .4s;" style-hover="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(225,16,32,.45);border-radius:20px;background:linear-gradient(180deg,rgba(30,18,20,.8),rgba(14,12,13,.8));transform:translateY(-6px);transition:transform .4s,border-color .4s;">
+        <div style="font-family:'Unbounded',sans-serif;color:#E11020;font-size:14px;font-weight:600;">04</div>
+        <h3 style="font-size:22px;font-weight:600;margin:18px 0 10px;">Защитная плёнка</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Антигравийная плёнка PPF на уязвимые зоны и кузов целиком.</p>
+      </div>
+      <div data-reveal data-delay="60" style="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(22,22,26,.6),rgba(12,12,15,.6));transition:transform .4s,border-color .4s;" style-hover="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(225,16,32,.45);border-radius:20px;background:linear-gradient(180deg,rgba(30,18,20,.8),rgba(14,12,13,.8));transform:translateY(-6px);transition:transform .4s,border-color .4s;">
+        <div style="font-family:'Unbounded',sans-serif;color:#E11020;font-size:14px;font-weight:600;">05</div>
+        <h3 style="font-size:22px;font-weight:600;margin:18px 0 10px;">Тонировка стёкол</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Качественные плёнки, защита от солнца и приватность салона.</p>
+      </div>
+      <div data-reveal data-delay="120" style="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(22,22,26,.6),rgba(12,12,15,.6));transition:transform .4s,border-color .4s;" style-hover="position:relative;overflow:hidden;padding:clamp(26px,3vw,36px);border:1px solid rgba(225,16,32,.45);border-radius:20px;background:linear-gradient(180deg,rgba(30,18,20,.8),rgba(14,12,13,.8));transform:translateY(-6px);transition:transform .4s,border-color .4s;">
+        <div style="font-family:'Unbounded',sans-serif;color:#E11020;font-size:14px;font-weight:600;">06</div>
+        <h3 style="font-size:22px;font-weight:600;margin:18px 0 10px;">Предпродажная подготовка</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Авто выглядит как новое — выше цена и быстрее продажа.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" style="position:relative;padding:clamp(70px,12vh,140px) clamp(18px,5vw,72px);scroll-margin-top:90px;background:linear-gradient(180deg,#08080A,#0C0C10,#08080A);">
+    <div data-reveal style="max-width:1280px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:10px;color:#E11020;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">02 / Этапы</div>
+      <h2 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:-.5px;margin:16px 0 0;max-width:18ch;">Как проходит работа над авто</h2>
+    </div>
+
+    <div style="max-width:1280px;margin:clamp(36px,5vw,60px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+      <div data-reveal style="padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(16,16,20,.5);">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(46px,5vw,68px);background:linear-gradient(180deg,#FF2A3A,#7E0810);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;">01</div>
+        <h3 style="font-size:21px;font-weight:600;margin:20px 0 10px;">Диагностика и расчёт</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Осматриваем авто, замеряем толщину ЛКП и согласовываем стоимость.</p>
+      </div>
+      <div data-reveal data-delay="80" style="padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(16,16,20,.5);">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(46px,5vw,68px);background:linear-gradient(180deg,#FF2A3A,#7E0810);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;">02</div>
+        <h3 style="font-size:21px;font-weight:600;margin:20px 0 10px;">Подготовка и мойка</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Бесконтактная мойка, обезжиривание и подготовка поверхностей.</p>
+      </div>
+      <div data-reveal data-delay="160" style="padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(16,16,20,.5);">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(46px,5vw,68px);background:linear-gradient(180deg,#FF2A3A,#7E0810);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;">03</div>
+        <h3 style="font-size:21px;font-weight:600;margin:20px 0 10px;">Работы по детейлингу</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Полировка, покрытие, химчистка — строго по технологии материалов.</p>
+      </div>
+      <div data-reveal data-delay="240" style="padding:clamp(26px,3vw,36px);border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(16,16,20,.5);">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(46px,5vw,68px);background:linear-gradient(180deg,#FF2A3A,#7E0810);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;">04</div>
+        <h3 style="font-size:21px;font-weight:600;margin:20px 0 10px;">Контроль и передача</h3>
+        <p style="color:#9A9AA0;font-size:15px;line-height:1.6;margin:0;">Проверяем результат при свете, отдаём авто с отчётом и рекомендациями.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKS ============ -->
+  <section id="works" style="position:relative;padding:clamp(70px,12vh,140px) clamp(18px,5vw,72px);scroll-margin-top:90px;">
+    <div data-reveal style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;color:#E11020;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">03 / Работы</div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:-.5px;margin:16px 0 0;">Наши проекты</h2>
+      </div>
+      <p style="max-width:34ch;color:#9A9AA0;font-size:16px;line-height:1.6;margin:0;">Реальные авто из студии. Перетащите свои фото в любую ячейку.</p>
+    </div>
+
+    <div style="max-width:1280px;margin:clamp(36px,5vw,60px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+      <image-slot id="work-1" style="display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.08);grid-column:span 1;" shape="rounded" radius="18" placeholder="Фото работы 1"></image-slot>
+      <image-slot id="work-2" style="display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.08);" shape="rounded" radius="18" placeholder="Фото работы 2"></image-slot>
+      <image-slot id="work-3" style="display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.08);" shape="rounded" radius="18" placeholder="Фото работы 3"></image-slot>
+      <image-slot id="work-4" style="display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.08);" shape="rounded" radius="18" placeholder="Фото работы 4"></image-slot>
+      <image-slot id="work-5" style="display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.08);" shape="rounded" radius="18" placeholder="Фото работы 5"></image-slot>
+      <image-slot id="work-6" style="display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.08);" shape="rounded" radius="18" placeholder="Фото работы 6"></image-slot>
+    </div>
+  </section>
+
+  <!-- ============ BRAND MARQUEE ============ -->
+  <section style="position:relative;padding:clamp(30px,4vh,48px) 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden;">
+    <div style="display:flex;width:max-content;gap:64px;animation:fdMarquee 28s linear infinite;font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,30px);color:rgba(255,255,255,.16);white-space:nowrap;">
+      <span>MERCEDES-BENZ</span><span style="color:#E11020;">·</span><span>BMW</span><span style="color:#E11020;">·</span><span>PORSCHE</span><span style="color:#E11020;">·</span><span>AUDI</span><span style="color:#E11020;">·</span><span>LEXUS</span><span style="color:#E11020;">·</span><span>RANGE ROVER</span><span style="color:#E11020;">·</span><span>TESLA</span><span style="color:#E11020;">·</span>
+      <span>MERCEDES-BENZ</span><span style="color:#E11020;">·</span><span>BMW</span><span style="color:#E11020;">·</span><span>PORSCHE</span><span style="color:#E11020;">·</span><span>AUDI</span><span style="color:#E11020;">·</span><span>LEXUS</span><span style="color:#E11020;">·</span><span>RANGE ROVER</span><span style="color:#E11020;">·</span><span>TESLA</span><span style="color:#E11020;">·</span>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section id="why" style="position:relative;padding:clamp(70px,12vh,140px) clamp(18px,5vw,72px);scroll-margin-top:90px;overflow:hidden;">
+    <div style="position:absolute;top:20%;right:-10%;width:50%;height:70%;background:radial-gradient(ellipse at center,rgba(225,16,32,.22),transparent 65%);filter:blur(50px);pointer-events:none;"></div>
+    <div data-reveal style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(30px,5vw,72px);align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;color:#E11020;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">04 / Почему мы</div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(30px,5vw,56px);line-height:1.06;letter-spacing:-.5px;margin:16px 0 24px;">Доверяют тех, кто ценит свой автомобиль</h2>
+        <p style="color:#A7A7AE;font-size:17px;line-height:1.7;margin:0 0 32px;max-width:46ch;">Премиальные клиенты выбирают глазами и доверяют по результату. Мы работаем чисто, аккуратно и прозрачно — от расчёта до передачи авто.</p>
+        <a href="#contact" style="display:inline-block;text-decoration:none;color:#fff;font-size:16px;font-weight:600;padding:16px 32px;border-radius:100px;background:linear-gradient(135deg,#FF2A3A,#C20E1B);box-shadow:0 14px 36px rgba(225,16,32,.42);" style-hover="display:inline-block;text-decoration:none;color:#fff;font-size:16px;font-weight:600;padding:16px 32px;border-radius:100px;background:linear-gradient(135deg,#FF3B4A,#E11020);box-shadow:0 18px 44px rgba(225,16,32,.6);transform:translateY(-2px);">Записаться</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:18px;align-items:flex-start;padding:24px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(16,16,20,.5);">
+          <span style="flex:none;width:44px;height:44px;border-radius:12px;background:rgba(225,16,32,.14);display:flex;align-items:center;justify-content:center;color:#FF4150;font-weight:700;font-family:'Unbounded',sans-serif;">5+</span>
+          <div><h3 style="font-size:18px;font-weight:600;margin:0 0 6px;">Опыт в премиум-сегменте</h3><p style="color:#9A9AA0;font-size:15px;line-height:1.55;margin:0;">Знаем особенности дорогих ЛКП и работаем с люкс-классом каждый день.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:flex-start;padding:24px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(16,16,20,.5);">
+          <span style="flex:none;width:44px;height:44px;border-radius:12px;background:rgba(225,16,32,.14);display:flex;align-items:center;justify-content:center;color:#FF4150;font-weight:700;font-family:'Unbounded',sans-serif;">✓</span>
+          <div><h3 style="font-size:18px;font-weight:600;margin:0 0 6px;">Оригинальные материалы</h3><p style="color:#9A9AA0;font-size:15px;line-height:1.55;margin:0;">Только сертифицированная химия и покрытия проверенных брендов.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:flex-start;padding:24px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(16,16,20,.5);">
+          <span style="flex:none;width:44px;height:44px;border-radius:12px;background:rgba(225,16,32,.14);display:flex;align-items:center;justify-content:center;color:#FF4150;font-weight:700;font-family:'Unbounded',sans-serif;">★</span>
+          <div><h3 style="font-size:18px;font-weight:600;margin:0 0 6px;">Гарантия и отчёт</h3><p style="color:#9A9AA0;font-size:15px;line-height:1.55;margin:0;">Фиксируем результат и даём гарантию на выполненные работы.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / BOOKING ============ -->
+  <section id="contact" style="position:relative;padding:clamp(70px,12vh,140px) clamp(18px,5vw,72px) clamp(60px,8vh,100px);scroll-margin-top:90px;overflow:hidden;">
+    <div style="position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:90%;height:80%;background:radial-gradient(ellipse at center,rgba(255,42,58,.3),transparent 60%);filter:blur(60px);animation:fdGlowSlow 10s ease-in-out infinite;pointer-events:none;"></div>
+    <div data-reveal style="position:relative;max-width:1080px;margin:0 auto;border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:clamp(32px,5vw,64px);background:linear-gradient(180deg,rgba(22,22,26,.85),rgba(12,12,15,.92));backdrop-filter:blur(10px);">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(30px,4vw,56px);">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;color:#E11020;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">05 / Запись</div>
+          <h2 style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(28px,4.5vw,50px);line-height:1.06;letter-spacing:-.5px;margin:16px 0 20px;">Запишите авто<br>на детейлинг</h2>
+          <p style="color:#A7A7AE;font-size:16px;line-height:1.6;margin:0 0 28px;max-width:38ch;">Оставьте заявку — Фарид свяжется с вами, рассчитает стоимость и подберёт удобное время.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="tel:+998901234567" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F2F4;font-size:17px;font-weight:600;" style-hover="display:flex;align-items:center;gap:12px;text-decoration:none;color:#FF4150;font-size:17px;font-weight:600;"><span style="width:38px;height:38px;border-radius:10px;background:rgba(225,16,32,.14);display:flex;align-items:center;justify-content:center;">📞</span>+998 90 123-45-67</a>
+            <a href="https://t.me/farid_detailing" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F2F4;font-size:17px;font-weight:600;" style-hover="display:flex;align-items:center;gap:12px;text-decoration:none;color:#FF4150;font-size:17px;font-weight:600;"><span style="width:38px;height:38px;border-radius:10px;background:rgba(225,16,32,.14);display:flex;align-items:center;justify-content:center;">✈</span>@farid_detailing</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F2F4;font-size:17px;font-weight:600;" style-hover="display:flex;align-items:center;gap:12px;text-decoration:none;color:#FF4150;font-size:17px;font-weight:600;"><span style="width:38px;height:38px;border-radius:10px;background:rgba(225,16,32,.14);display:flex;align-items:center;justify-content:center;">◎</span>Instagram</a>
+          </div>
+        </div>
+
+        <div>
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div style="height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;">
+              <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#FF2A3A,#C20E1B);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 14px 40px rgba(225,16,32,.5);">✓</div>
+              <h3 style="font-family:'Unbounded',sans-serif;font-size:24px;margin:6px 0 0;">Заявка принята</h3>
+              <p style="color:#9A9AA0;font-size:16px;margin:0;max-width:28ch;">Спасибо! Фарид свяжется с вами в ближайшее время.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <input id="fd-name" type="text" placeholder="Ваше имя" style="padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F2F2F4;font-size:16px;outline:none;" />
+              <input id="fd-phone" type="tel" placeholder="Телефон" style="padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F2F2F4;font-size:16px;outline:none;" />
+              <select id="fd-service" style="padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F2F2F4;font-size:16px;outline:none;">
+                <option style="background:#121214;">Керамическое покрытие</option>
+                <option style="background:#121214;">Полировка кузова</option>
+                <option style="background:#121214;">Химчистка салона</option>
+                <option style="background:#121214;">Защитная плёнка PPF</option>
+                <option style="background:#121214;">Тонировка стёкол</option>
+                <option style="background:#121214;">Другое / консультация</option>
+              </select>
+              <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+                <div style="color:#FF6470;font-size:14px;">Укажите имя и телефон.</div>
+              </sc-if>
+              <button onClick="{{ submit }}" style="margin-top:4px;cursor:pointer;border:none;color:#fff;font-size:16px;font-weight:600;padding:18px;border-radius:14px;background:linear-gradient(135deg,#FF2A3A,#C20E1B);box-shadow:0 14px 36px rgba(225,16,32,.42);" style-hover="margin-top:4px;cursor:pointer;border:none;color:#fff;font-size:16px;font-weight:600;padding:18px;border-radius:14px;background:linear-gradient(135deg,#FF3B4A,#E11020);box-shadow:0 18px 44px rgba(225,16,32,.6);">Отправить заявку</button>
+              <p style="color:#6E6E74;font-size:13px;text-align:center;margin:2px 0 0;">Нажимая кнопку, вы соглашаетесь на обработку данных.</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="position:relative;padding:clamp(40px,6vh,64px) clamp(18px,5vw,72px);border-top:1px solid rgba(255,255,255,.06);">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;">
+      <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F2F4;">
+        <span style="width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,#FF2A3A,#9E0B16);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:16px;">F</span>
+        <span style="font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:.5px;font-size:16px;">FARID<span style="color:#E11020;">.</span>DETAILING</span>
+      </a>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
+        <a href="#services" style="text-decoration:none;color:#9A9AA0;font-size:14px;" style-hover="text-decoration:none;color:#fff;font-size:14px;">Услуги</a>
+        <a href="#works" style="text-decoration:none;color:#9A9AA0;font-size:14px;" style-hover="text-decoration:none;color:#fff;font-size:14px;">Работы</a>
+        <a href="#contact" style="text-decoration:none;color:#9A9AA0;font-size:14px;" style-hover="text-decoration:none;color:#fff;font-size:14px;">Контакты</a>
+        <a href="https://t.me/farid_detailing" target="_blank" rel="noopener" style="text-decoration:none;color:#9A9AA0;font-size:14px;" style-hover="text-decoration:none;color:#fff;font-size:14px;">Telegram</a>
+      </div>
+      <div style="color:#5E5E64;font-size:13px;">© 2026 Фарид Джураев · Детейлинг-студия</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    mobile: (typeof window !== 'undefined' && window.innerWidth < 880),
+    menuOpen: false,
+    sent: false,
+    error: false,
+  };
+
+  componentDidMount() {
+    this._onResize = () => {
+      const m = window.innerWidth < 880;
+      if (m !== this.state.mobile) this.setState({ mobile: m, menuOpen: false });
+    };
+    window.addEventListener('resize', this._onResize);
+
+    const root = document.getElementById('fd-site');
+    if (!root) return;
+
+    // Scroll reveal
+    const els = Array.from(root.querySelectorAll('[data-reveal]'));
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(36px)';
+      el.style.transition = 'opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)';
+      el.style.willChange = 'opacity, transform';
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const el = e.target;
+            const d = parseInt(el.getAttribute('data-delay') || '0', 10);
+            setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, d);
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+      this._io = io;
+
+      // Counters
+      const counters = Array.from(root.querySelectorAll('[data-count]'));
+      const cio = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { this.animateCount(e.target); cio.unobserve(e.target); }
+        });
+      }, { threshold: 0.4 });
+      counters.forEach((el) => cio.observe(el));
+      this._cio = cio;
+    } else {
+      els.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    }
+  }
+
+  componentWillUnmount() {
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._io) this._io.disconnect();
+    if (this._cio) this._cio.disconnect();
+  }
+
+  animateCount(el) {
+    const to = parseFloat(el.getAttribute('data-count')) || 0;
+    const dur = 1500;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * e).toLocaleString('ru-RU');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  toggleMenu = () => this.setState((s) => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+
+  submit = () => {
+    const name = (document.getElementById('fd-name') || {}).value || '';
+    const phone = (document.getElementById('fd-phone') || {}).value || '';
+    if (!name.trim() || !phone.trim()) { this.setState({ error: true }); return; }
+    this.setState({ sent: true, error: false });
+  };
+
+  renderVals() {
+    return {
+      mobile: this.state.mobile,
+      desktop: !this.state.mobile,
+      menuOpen: this.state.menuOpen,
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      error: this.state.error,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      submit: this.submit,
+    };
+  }
+}
+</script>
+</body>
+</html>
